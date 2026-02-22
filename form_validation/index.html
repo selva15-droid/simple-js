@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box" style="width:100px; height:100px; border:1px solid black; margin:16px">Demo box</div>
+
+    <!-- Demo inputs so form.js has elements to target and you can see the hover/focus effects -->
+    <div style="max-width:420px;margin:16px;padding:12px;border:1px dashed #ccc;border-radius:8px;">
+        <label for="email">Email (demo):</label><br>
+        <input id="email" type="email" placeholder="you@example.com" style="padding:8px;margin-top:6px;width:100%;box-sizing:border-box"><br><br>
+
+        <label for="password">Password (demo):</label><br>
+        <input id="password" type="password" placeholder="password" style="padding:8px;margin-top:6px;width:100%;box-sizing:border-box"><br><br>
+
+        <button class="btn" style="padding:10px 14px;background:#0b5ed7;color:#fff;border:none;border-radius:6px;cursor:pointer">Login</button>
+    </div>
+
+    <!-- Optional: elements demonstrating OnChangeOption and ShowTex helpers -->
+    <div style="margin:16px;">
+        <select onchange="OnChangeOption(this.value)">
+            <option value="">Select City</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Coimbatore">Coimbatore</option>
+        </select>
+        <br><br>
+        <input type="text" onkeyup="ShowTex(this.value)" placeholder="Type to log value to console">
+    </div>
+
+    <script src="form.js"></script>
+</body>
+</html>

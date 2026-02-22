@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Login form</title>
+	<style>
+		:root{--accent:#0b5ed7;--error:#d9534f}
+		html,body{height:100%;margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:#f2f4f8}
+		.center-wrap{
+			min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;
+		}
+		.card{
+			background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(10,20,40,0.08);width:100%;max-width:380px;padding:28px;
+		}
+		h2{margin:0 0 12px;font-size:1.25rem;color:#222}
+		form{display:flex;flex-direction:column;gap:12px}
+		label{font-size:0.9rem;color:#333}
+		input[type="email"],input[type="password"]{
+			width:100%;padding:10px 12px;border:1px solid #d6dbe6;border-radius:6px;font-size:1rem;box-sizing:border-box
+		}
+		.field{display:flex;flex-direction:column}
+		.error{color:var(--error);font-size:0.875rem;margin-top:6px;display:none}
+		.btn{
+			background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:6px;font-size:1rem;cursor:pointer;width:100%
+		}
+		.helper{font-size:0.85rem;color:#666;margin-top:6px}
+
+		/* Responsive tweaks */
+		@media (max-width:420px){
+			.card{padding:20px;border-radius:8px}
+			h2{font-size:1.1rem}
+		}
+	</style>
+</head>
+<body>
+	<div class="center-wrap">
+		<div class="card" role="main">
+			<h2>Login form</h2>
+			<form id="loginForm" novalidate>
+				<div class="field">
+					<label for="email">Email</label>
+					<input id="email" name="email" type="email" placeholder="Enter your Email" autocomplete="username">
+					<div id="emailError" class="error" aria-live="polite"></div>
+				</div>
+
+				<div class="field">
+					<label for="password">Password</label>
+					<input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password">
+					<div id="passwordError" class="error" aria-live="polite"></div>
+				</div>
+
+				<button type="submit" class="btn">Login</button>
+				<!-- <div class="helper">Leave fields empty to see inline error messages.</div> -->
+			</form>
+		</div>
+	</div>
+
+	<script>
+		(function(){
+			const form = document.getElementById('loginForm');
+			const email = document.getElementById('email');
+			const password = document.getElementById('password');
+			const emailError = document.getElementById('emailError');
+			const passwordError = document.getElementById('passwordError');
+
+			function showError(el, msg){
+				el.textContent = msg;
+				el.style.display = 'block';
+			}
+			function clearError(el){
+				el.textContent = '';
+				el.style.display = 'none';
+			}
+
+			// live clear on input
+			email.addEventListener('input', ()=> clearError(emailError));
+			password.addEventListener('input', ()=> clearError(passwordError));
+
+			form.addEventListener('submit', function(e){
+				e.preventDefault();
+				let valid = true;
+				// trim to treat whitespace-only as empty
+				if(!email.value.trim()){
+					showError(emailError, 'Please enter your email');
+					if(valid) email.focus();
+					valid = false;
+				} else {
+					clearError(emailError);
+				}
+
+				if(!password.value.trim()){
+					showError(passwordError, 'Please enter your password');
+					if(valid) password.focus();
+					valid = false;
+				} else {
+					clearError(passwordError);
+				}
+
+				if(valid){
+					// both fields filled
+					alert('Login successful!');
+					form.reset();
+				}
+			});
+		})();
+	</script>
+	
+</body>
+</html>
+

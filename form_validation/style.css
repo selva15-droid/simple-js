@@ -1,0 +1,10 @@
+.login
+{
+    border: 2px solid black;
+    margin: 20px;
+}
+    button:hover{
+        background-color: skyblue;
+        color: white;
+
+    }
